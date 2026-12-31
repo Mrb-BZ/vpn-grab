@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" font-family="-apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .box { fill:#eef4ff; stroke:#3b82f6; stroke-width:1.6; rx:12; }
+      .warn { fill:#fff7ed; stroke:#f59e0b; stroke-width:1.6; rx:12; }
+      .t { font-size:15px; fill:#0f172a; font-weight:700; }
+      .b { font-size:12.5px; fill:#334155; }
+      .n { font-size:11.5px; fill:#64748b; }
+      .ln { stroke:#2563eb; stroke-width:2; fill:none; marker-end:url(#arrow); }
+      .title { font-size:20px; fill:#0f172a; font-weight:800; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1280" height="470" fill="#ffffff"/>
+  <text x="28" y="38" class="title">vpn-grab 工作流程（每次抓取的完整链路）</text>
+
+  <!-- row 1 -->
+  <rect class="box" x="26" y="62" width="256" height="128"/>
+  <text x="44" y="88" class="t">① 13 个公开来源</text>
+  <text x="44" y="110" class="b">默认开 6：VPNGate · FreeClashNode</text>
+  <text x="44" y="129" class="b">ripaojiedian · Pawdroid · mfuu · mahdibland</text>
+  <text x="44" y="148" class="b">默认关 7：停更兜底 + 宽泛网页适配</text>
+  <text x="44" y="170" class="n">纯 HTTP，无需登录；死链只记 skipped</text>
+
+  <rect class="box" x="330" y="62" width="256" height="128"/>
+  <text x="348" y="88" class="t">② 拉取层（系统 curl）</text>
+  <text x="348" y="110" class="b">直连 → 环境变量 → scutil → 探活端口</text>
+  <text x="348" y="129" class="b">直连 6s 超时切代理，退避重试 2 次</text>
+  <text x="348" y="148" class="b">单源失败跳过，其余继续</text>
+  <text x="348" y="170" class="n">gzip 自动解压 · 每个源独立适配器</text>
+
+  <rect class="box" x="634" y="62" width="256" height="128"/>
+  <text x="652" y="88" class="t">③ 解析 · 标准化 · 去重</text>
+  <text x="652" y="110" class="b">URI：vmess / vless / trojan / ss / hy2</text>
+  <text x="652" y="129" class="b">Clash YAML：按类型白名单重建</text>
+  <text x="652" y="148" class="b">语义唯一键去重，保留带 URI 条目</text>
+  <text x="652" y="170" class="n">命名：🇯🇵 JP-01（识别不到用 协议-主机:端口）</text>
+
+  <rect class="box" x="938" y="62" width="316" height="128"/>
+  <text x="956" y="88" class="t">④ mihomo v1.19.36 真实测速</text>
+  <text x="956" y="110" class="b">延迟：gstatic 204，5s 超时 ×2 取低，并发 16</text>
+  <text x="956" y="129" class="b">吞吐：5MB 或 8s 先到，并发 4</text>
+  <text x="956" y="148" class="b">Cloudflare 被 403 → 回退 thinkbroadband 5MB</text>
+  <text x="956" y="170" class="n">存活即入输出，按延迟排序并标注吞吐</text>
+
+  <path class="ln" d="M282 126 H326"/>
+  <path class="ln" d="M586 126 H630"/>
+  <path class="ln" d="M890 126 H934"/>
+
+  <!-- connectors down -->
+  <path class="ln" d="M1096 190 V232 H176 V264"/>
+  <path class="ln" d="M326 343 H368"/>
+
+  <!-- row 2 -->
+  <rect class="box" x="26" y="268" width="300" height="150"/>
+  <text x="44" y="294" class="t">⑤ 输出 ~/.vpn-grab/dist/</text>
+  <text x="44" y="316" class="b">vpn-grab.yaml — Clash/mihomo 配置</text>
+  <text x="44" y="335" class="b">vpn-grab.txt — base64 URI 订阅</text>
+  <text x="44" y="354" class="b">ovpn/ — 仅握手成功的 .ovpn</text>
+  <text x="44" y="373" class="b">report.json — 各源状态 / 节点 / 耗时</text>
+  <text x="44" y="396" class="n">archive/&lt;时间戳&gt;/ 另存，自动保留最近 10 份</text>
+
+  <rect class="box" x="372" y="268" width="316" height="150"/>
+  <text x="390" y="294" class="t">⑥ 自动推送 FlClash（默认开）</text>
+  <text x="390" y="316" class="b">1. 备份 DB / profiles / 偏好设置</text>
+  <text x="390" y="335" class="b">2. 写 profiles/816000000000000001.yaml</text>
+  <text x="390" y="354" class="b">3. sqlite：删除旧 vpn-grab 托管配置并插入新行</text>
+  <text x="390" y="373" class="b">4. currentProfileId 指向它 → 重启 FlClash</text>
+  <text x="390" y="396" class="n">原有订阅（如「星辰加速」）原样保留</text>
+
+  <rect class="box" x="734" y="268" width="300" height="150"/>
+  <text x="752" y="294" class="t">⑦ 生效与保护</text>
+  <text x="752" y="316" class="b">FlClash 短暂重启 3–5 秒，代理自动恢复</text>
+  <text x="752" y="335" class="b">校验 7890 监听 + 系统代理开启</text>
+  <text x="752" y="354" class="b">任一步失败：从备份回滚并重新打开</text>
+  <text x="752" y="373" class="b">report.json → flclash 字段记录结果</text>
+  <text x="752" y="396" class="n">--no-flclash 可跳过本次推送</text>
+
+  <rect class="warn" x="1080" y="268" width="174" height="150"/>
+  <text x="1096" y="294" class="t">定时 / 后台</text>
+  <text x="1096" y="316" class="b">--every 30m</text>
+  <text x="1096" y="335" class="b">launchd 每 30 分钟</text>
+  <text x="1096" y="354" class="b">跳过需授权的</text>
+  <text x="1096" y="373" class="b">OpenVPN 验证，</text>
+  <text x="1096" y="392" class="b">保留上次通过的 .ovpn</text>
+
+  <path class="ln" d="M688 343 H730"/>
+  <path class="ln" d="M1034 343 H1076"/>
+</svg>
