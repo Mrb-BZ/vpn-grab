@@ -10,7 +10,7 @@ if [ ! -x "$VENV_PY" ]; then
   "$PROJECT/setup.sh" >> "$LOG" 2>&1 || exit 1
 fi
 export PYTHONPATH="$PROJECT${PYTHONPATH:+:$PYTHONPATH}"
-APP_BUNDLE="$(cd "$(dirname "$0")/../../.." && pwd)"
+APP_BUNDLE="$(cd "$(dirname "$0")/../.." && pwd)"
 export VPN_GRAB_APP_PATH="$APP_BUNDLE"
 # 注意：这里不能 exec。经 LaunchServices(open/双击) 启动时，exec 替换掉 bundle 的入口 bash 会让
 # 子 Python 进程的 NSStatusItem 不显示；保持 bash 作为 bundle 主进程、python 作为子进程并 wait 才正常。

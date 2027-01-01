@@ -81,6 +81,22 @@
 
 ## 安装
 
+### 方式 A：下载安装包（推荐，双击即用）
+
+前往 [Releases](https://github.com/Mrb-BZ/vpn-grab/releases/latest) 下载：
+
+| 文件 | 用法 |
+|---|---|
+| `vpn-grab-1.0.0.dmg` | 双击挂载 → 把 `vpn-grab` 拖进 Applications 文件夹 → 打开 |
+| `vpn-grab-1.0.0.zip` | 解压得到 `vpn-grab.app` → 拖进 Applications 文件夹 → 打开 |
+
+- 首次打开会弹「无法验证开发者」：在 `vpn-grab.app` 上**右键 → 打开 → 再点「打开」**即可（开源项目未做 Apple 开发者公证）；之后可正常双击。
+- 首次启动会自动在后台准备运行环境（bundle 内自带离线依赖，几秒钟），随后屏幕顶部菜单栏出现 `VPN`。
+- 要求：macOS Apple Silicon（arm64），系统自带 Python 3.9（Command Line Tools）。
+- 升级：下载新版本安装包替换 `/Applications/vpn-grab.app` 即可，`~/.vpn-grab/` 下的配置和输出会保留。
+
+### 方式 B：从源码安装（开发 / 想跟进最新提交）
+
 ```bash
 git clone https://github.com/Mrb-BZ/vpn-grab.git
 cd vpn-grab
